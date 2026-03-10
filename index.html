@@ -38,6 +38,8 @@
   }
   .screen { display: none; flex-direction: column; min-height: 100vh; position: relative; z-index: 1; }
   .screen.active { display: flex; }
+
+  /* NAV */
   .nav-bar {
     display: flex; justify-content: space-around;
     padding: 12px 0 calc(12px + var(--safe-bottom));
@@ -56,6 +58,8 @@
   .nav-btn svg { width: 20px; height: 20px; }
   .nav-dot { width: 4px; height: 4px; border-radius: 2px; background: var(--accent); opacity: 0; transition: opacity 0.2s; }
   .nav-btn.active .nav-dot { opacity: 1; }
+
+  /* LAYOUT */
   .page-header {
     padding: calc(var(--safe-top) + 16px) 20px 20px;
     display: flex; align-items: flex-end; justify-content: space-between;
@@ -64,9 +68,11 @@
   .page-title span { color: var(--accent); }
   .scroll-area {
     flex: 1; overflow-y: auto; padding: 0 20px;
-    padding-bottom: calc(100px + var(--safe-bottom));
+    padding-bottom: calc(110px + var(--safe-bottom));
   }
   .scroll-area::-webkit-scrollbar { display: none; }
+
+  /* CARDS */
   .card {
     background: var(--surface); border: 1px solid var(--border);
     border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
@@ -76,6 +82,8 @@
     content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
     background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
   }
+
+  /* BUTTONS */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     padding: 14px 24px; border-radius: 12px;
@@ -88,6 +96,8 @@
   .btn-secondary:active { transform: scale(0.97); }
   .btn-danger { background: rgba(255,95,95,0.15); color: var(--danger); border: 1px solid rgba(255,95,95,0.3); }
   .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 8px; width: auto; }
+
+  /* INPUTS */
   .input-group { margin-bottom: 14px; }
   label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
   input, select, textarea {
@@ -98,6 +108,9 @@
   }
   input:focus, select:focus, textarea:focus { border-color: var(--accent); }
   select option { background: var(--surface2); }
+  input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1) opacity(0.4); }
+
+  /* SET ROWS */
   .set-row {
     display: grid; grid-template-columns: 28px 1fr 1fr 1fr 32px;
     gap: 8px; align-items: center; padding: 10px 0;
@@ -114,14 +127,24 @@
   .remove-set { background: none; border: none; cursor: pointer; color: var(--muted); display: flex; align-items: center; justify-content: center; padding: 4px; }
   .set-header { display: grid; grid-template-columns: 28px 1fr 1fr 1fr 32px; gap: 8px; padding: 6px 0; }
   .set-header span { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; text-align: center; font-weight: 600; }
+
+  /* EXERCISE BLOCK */
   .exercise-block {
     background: var(--surface); border: 1px solid var(--border);
     border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
   }
-  .exercise-block-title {
-    font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 0.5px;
-    color: var(--accent); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+  .exercise-block-header {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
   }
+  .exercise-name-input {
+    flex: 1; background: none; border: none; border-bottom: 1px solid transparent;
+    color: var(--accent); font-family: 'Bebas Neue', sans-serif; font-size: 20px;
+    letter-spacing: 0.5px; padding: 2px 0; outline: none;
+    transition: border-color 0.2s; -webkit-appearance: none; border-radius: 0;
+  }
+  .exercise-name-input:focus { border-bottom-color: var(--accent); }
+
+  /* HOME */
   .greeting { font-size: 15px; color: var(--muted); margin-bottom: 4px; }
   .streak-badge {
     display: inline-flex; align-items: center; gap: 6px;
@@ -134,6 +157,8 @@
   .stat-value { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--accent); line-height: 1; }
   .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; margin-top: 4px; font-weight: 600; }
   .section-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; margin-top: 8px; }
+
+  /* WORKOUT ITEMS */
   .workout-item {
     background: var(--surface); border: 1px solid var(--border);
     border-radius: var(--radius); padding: 16px; margin-bottom: 10px;
@@ -142,7 +167,7 @@
   .workout-item:active { border-color: var(--accent); }
   .workout-item-title { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.5px; margin-bottom: 6px; }
   .workout-meta { display: flex; gap: 16px; flex-wrap: wrap; }
-  .workout-meta span { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+  .workout-meta span { font-size: 12px; color: var(--muted); }
   .workout-meta strong { color: var(--text); font-weight: 600; }
   .muscle-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
   .tag {
@@ -150,6 +175,8 @@
     background: var(--surface2); color: var(--muted); border: 1px solid var(--border);
     font-weight: 500; letter-spacing: 0.3px;
   }
+
+  /* ROUTINE CARD */
   .routine-card {
     background: var(--surface); border: 1px solid var(--border);
     border-radius: var(--radius); padding: 16px; margin-bottom: 10px;
@@ -167,6 +194,8 @@
   .routine-ex-row:last-child { border-bottom: none; }
   .routine-ex-name { font-size: 14px; font-weight: 500; }
   .routine-ex-detail { font-size: 12px; color: var(--muted); }
+
+  /* PROGRESS */
   .chart-container { position: relative; margin-bottom: 20px; }
   canvas { width: 100% !important; }
   .pill-selector { display: flex; background: var(--surface2); border-radius: 10px; padding: 3px; margin-bottom: 16px; }
@@ -176,6 +205,8 @@
     cursor: pointer; transition: all 0.2s;
   }
   .pill-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+
+  /* MODAL */
   .modal-overlay {
     position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px);
     z-index: 200; display: none; align-items: flex-end; justify-content: center;
@@ -191,9 +222,13 @@
   @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
   .modal-handle { width: 36px; height: 4px; background: var(--border); border-radius: 2px; margin: 0 auto 20px; }
   .modal-title { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.5px; margin-bottom: 20px; }
+
+  /* EMPTY STATE */
   .empty-state { text-align: center; padding: 40px 20px; color: var(--muted); }
   .empty-state .icon { font-size: 48px; margin-bottom: 12px; }
   .empty-state p { font-size: 15px; line-height: 1.6; }
+
+  /* COMPLETE / SAVE ROUTINE */
   .complete-workout-area {
     position: fixed; bottom: calc(60px + var(--safe-bottom)); left: 50%;
     transform: translateX(-50%); width: calc(100% - 40px); max-width: 390px;
@@ -206,7 +241,7 @@
     border: none; width: 100%; cursor: pointer;
     box-shadow: 0 8px 24px rgba(232,255,71,0.25); transition: transform 0.1s, box-shadow 0.1s;
   }
-  .complete-btn:active { transform: scale(0.97); box-shadow: 0 4px 12px rgba(232,255,71,0.15); }
+  .complete-btn:active { transform: scale(0.97); }
   .save-routine-bar {
     position: fixed; bottom: calc(120px + var(--safe-bottom)); right: 20px;
     z-index: 49; display: none;
@@ -218,11 +253,14 @@
     font-size: 13px; font-weight: 600; padding: 10px 16px; border-radius: 20px;
     cursor: pointer; backdrop-filter: blur(10px); white-space: nowrap; display: flex; align-items: center; gap: 6px;
   }
-  .save-routine-btn:active { transform: scale(0.96); }
+
+  /* DETAIL MODAL */
   .detail-set-row { display: grid; grid-template-columns: 28px 1fr 1fr 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }
   .detail-set-row:last-child { border-bottom: none; }
   .detail-cell { font-size: 14px; text-align: center; }
   .detail-header .detail-cell { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600; }
+
+  /* TOAST */
   .toast {
     position: fixed; top: calc(var(--safe-top) + 10px); left: 50%;
     transform: translateX(-50%) translateY(-80px);
@@ -231,6 +269,8 @@
     transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); white-space: nowrap;
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ROUTINE EDIT */
   .routine-ex-edit-row {
     display: flex; align-items: center; gap: 8px;
     padding: 10px 0; border-bottom: 1px solid var(--border);
@@ -244,6 +284,35 @@
   }
   .rex-input:focus { border-color: var(--accent); }
   .rex-label { font-size: 10px; color: var(--muted); text-align: center; }
+
+  /* EXERCISE LIBRARY */
+  .ex-lib-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 0; border-bottom: 1px solid var(--border);
+  }
+  .ex-lib-row:last-child { border-bottom: none; }
+  .ex-lib-name { flex: 1; font-size: 14px; font-weight: 500; }
+  .ex-lib-muscle { font-size: 11px; color: var(--muted); }
+  .ex-lib-custom { font-size: 10px; color: var(--accent2); background: rgba(71,200,255,0.1); border: 1px solid rgba(71,200,255,0.2); padding: 2px 7px; border-radius: 10px; }
+
+  /* EDITABLE DATE */
+  .workout-date-edit {
+    background: none; border: none; border-bottom: 1px solid var(--border);
+    color: var(--muted); font-family: 'DM Sans', sans-serif; font-size: 14px;
+    padding: 4px 0; outline: none; cursor: pointer;
+    transition: border-color 0.2s; -webkit-appearance: none;
+  }
+  .workout-date-edit:focus { border-bottom-color: var(--accent); color: var(--text); }
+
+  /* SEARCH INPUT */
+  .search-input {
+    width: 100%; background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 14px; color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    outline: none; transition: border-color 0.2s; -webkit-appearance: none;
+    margin-bottom: 12px;
+  }
+  .search-input:focus { border-color: var(--accent); }
 </style>
 </head>
 <body>
@@ -277,14 +346,14 @@
   </div>
 </div>
 
-<!-- LOG -->
+<!-- LOG (Active Workout) -->
 <div class="screen" id="screen-log">
   <div class="page-header">
-    <div>
-      <div class="greeting" id="workoutDateLabel">Today</div>
-      <div class="page-title" id="workoutTitleDisplay">WORKOUT</div>
+    <div style="flex:1">
+      <input type="date" id="workoutDateEdit" class="workout-date-edit" onchange="updateWorkoutDate(this.value)">
+      <div class="page-title" id="workoutTitleDisplay" style="cursor:pointer" onclick="editWorkoutName()">WORKOUT</div>
     </div>
-    <button class="btn btn-secondary btn-sm" onclick="cancelWorkout()" style="width:auto">Cancel</button>
+    <button class="btn btn-secondary btn-sm" onclick="cancelWorkout()" style="width:auto;margin-left:12px">Cancel</button>
   </div>
   <div class="scroll-area">
     <div id="exerciseBlocks"></div>
@@ -293,7 +362,7 @@
       Add Exercise
     </button>
   </div>
-  <div class="save-routine-bar visible" id="saveRoutineBar">
+  <div class="save-routine-bar visible">
     <button class="save-routine-btn" onclick="promptSaveAsRoutine()">
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
       Save as Routine
@@ -383,7 +452,27 @@
       <label>Workout Title</label>
       <input type="text" id="workoutNameInput" placeholder="e.g. Push Day, Leg Day...">
     </div>
+    <div class="input-group">
+      <label>Date</label>
+      <input type="date" id="workoutStartDate">
+    </div>
     <button class="btn btn-primary" onclick="confirmWorkoutName()">Start Workout</button>
+  </div>
+</div>
+
+<!-- MODAL: Edit Workout Name -->
+<div class="modal-overlay" id="editNameModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Edit Workout Name</div>
+    <div class="input-group">
+      <label>Workout Title</label>
+      <input type="text" id="editWorkoutNameInput" placeholder="e.g. Push Day">
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-secondary" onclick="closeModal('editNameModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmEditWorkoutName()">Save</button>
+    </div>
   </div>
 </div>
 
@@ -392,22 +481,71 @@
   <div class="modal">
     <div class="modal-handle"></div>
     <div class="modal-title">Add Exercise</div>
+    <!-- Tab switcher -->
+    <div class="pill-selector" style="margin-bottom:16px">
+      <button class="pill-btn active" id="tabPickBtn" onclick="switchExTab('pick')">From Library</button>
+      <button class="pill-btn" id="tabNewBtn" onclick="switchExTab('new')">New Exercise</button>
+    </div>
+
+    <!-- Pick from library -->
+    <div id="tabPick">
+      <input type="text" class="search-input" id="exSearchInput" placeholder="Search exercises..." oninput="filterExLibrary()">
+      <div id="exLibraryList" style="max-height:300px;overflow-y:auto"></div>
+    </div>
+
+    <!-- Create new -->
+    <div id="tabNew" style="display:none">
+      <div class="input-group">
+        <label>Exercise Name</label>
+        <input type="text" id="newExName" placeholder="e.g. Bench Press" autocomplete="off">
+      </div>
+      <div class="input-group">
+        <label>Muscle Group</label>
+        <select id="newExMuscle">
+          <option>Chest</option><option>Back</option><option>Shoulders</option>
+          <option>Biceps</option><option>Triceps</option><option>Quads</option>
+          <option>Hamstrings</option><option>Glutes</option><option>Calves</option>
+          <option>Core</option><option>Full Body</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+        <input type="checkbox" id="saveToLibrary" checked style="width:auto;border-radius:4px;padding:0;height:18px;width:18px;accent-color:var(--accent)">
+        <label for="saveToLibrary" style="font-size:13px;text-transform:none;letter-spacing:0;margin:0;cursor:pointer;color:var(--text)">Save to my exercise library</label>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-secondary" onclick="closeModal('addExerciseModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="confirmAddExercise()">Add</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Exercise Library Manager -->
+<div class="modal-overlay" id="libraryModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <div class="modal-title" style="margin:0">Exercise Library</div>
+      <button class="btn btn-primary btn-sm" onclick="openAddToLibrary()">+ Add</button>
+    </div>
+    <input type="text" class="search-input" id="libSearchInput" placeholder="Search..." oninput="filterLibraryModal()">
+    <div id="libraryModalList"></div>
+    <button class="btn btn-secondary" onclick="closeModal('libraryModal')" style="margin-top:8px">Done</button>
+  </div>
+</div>
+
+<!-- MODAL: Add to Library -->
+<div class="modal-overlay" id="addToLibraryModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Add to Library</div>
     <div class="input-group">
       <label>Exercise Name</label>
-      <input type="text" id="newExName" placeholder="e.g. Bench Press" list="exSuggestions" autocomplete="off">
-      <datalist id="exSuggestions">
-        <option value="Bench Press"><option value="Squat"><option value="Deadlift">
-        <option value="Overhead Press"><option value="Barbell Row"><option value="Pull-Up">
-        <option value="Dumbbell Curl"><option value="Tricep Dip"><option value="Leg Press">
-        <option value="Lat Pulldown"><option value="Romanian Deadlift"><option value="Incline Bench Press">
-        <option value="Cable Fly"><option value="Leg Curl"><option value="Leg Extension">
-        <option value="Calf Raise"><option value="Face Pull"><option value="Lateral Raise">
-        <option value="Front Raise"><option value="Shrug"><option value="Hip Thrust">
-      </datalist>
+      <input type="text" id="libNewName" placeholder="e.g. Cable Curl" autocomplete="off">
     </div>
     <div class="input-group">
       <label>Muscle Group</label>
-      <select id="newExMuscle">
+      <select id="libNewMuscle">
         <option>Chest</option><option>Back</option><option>Shoulders</option>
         <option>Biceps</option><option>Triceps</option><option>Quads</option>
         <option>Hamstrings</option><option>Glutes</option><option>Calves</option>
@@ -415,8 +553,8 @@
       </select>
     </div>
     <div style="display:flex;gap:10px">
-      <button class="btn btn-secondary" onclick="closeModal('addExerciseModal')">Cancel</button>
-      <button class="btn btn-primary" onclick="confirmAddExercise()">Add</button>
+      <button class="btn btn-secondary" onclick="closeModal('addToLibraryModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmAddToLibrary()">Add</button>
     </div>
   </div>
 </div>
@@ -459,50 +597,74 @@
   <div class="modal">
     <div class="modal-handle"></div>
     <div class="modal-title">Add Exercise</div>
-    <div class="input-group">
-      <label>Exercise Name</label>
-      <input type="text" id="routineExName" placeholder="e.g. Squat" list="exSuggestions2" autocomplete="off">
-      <datalist id="exSuggestions2">
-        <option value="Bench Press"><option value="Squat"><option value="Deadlift">
-        <option value="Overhead Press"><option value="Barbell Row"><option value="Pull-Up">
-        <option value="Dumbbell Curl"><option value="Tricep Dip"><option value="Leg Press">
-        <option value="Lat Pulldown"><option value="Romanian Deadlift"><option value="Incline Bench Press">
-        <option value="Cable Fly"><option value="Leg Curl"><option value="Leg Extension">
-        <option value="Calf Raise"><option value="Face Pull"><option value="Lateral Raise">
-      </datalist>
+    <div class="pill-selector" style="margin-bottom:16px">
+      <button class="pill-btn active" id="rTabPickBtn" onclick="switchRExTab('pick')">From Library</button>
+      <button class="pill-btn" id="rTabNewBtn" onclick="switchRExTab('new')">New Exercise</button>
     </div>
-    <div class="input-group">
-      <label>Muscle Group</label>
-      <select id="routineExMuscle">
-        <option>Chest</option><option>Back</option><option>Shoulders</option>
-        <option>Biceps</option><option>Triceps</option><option>Quads</option>
-        <option>Hamstrings</option><option>Glutes</option><option>Calves</option>
-        <option>Core</option><option>Full Body</option>
-      </select>
+    <div id="rTabPick">
+      <input type="text" class="search-input" id="rExSearchInput" placeholder="Search exercises..." oninput="filterRExLibrary()">
+      <div id="rExLibraryList" style="max-height:260px;overflow-y:auto"></div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
-      <div class="input-group" style="margin:0">
-        <label>Sets</label>
-        <input type="number" id="routineExSets" min="1" max="20" value="3" inputmode="numeric">
+    <div id="rTabNew" style="display:none">
+      <div class="input-group">
+        <label>Exercise Name</label>
+        <input type="text" id="routineExName" placeholder="e.g. Squat" autocomplete="off">
       </div>
-      <div class="input-group" style="margin:0">
-        <label>Target Reps</label>
-        <input type="number" id="routineExReps" min="1" max="100" value="10" inputmode="numeric">
+      <div class="input-group">
+        <label>Muscle Group</label>
+        <select id="routineExMuscle">
+          <option>Chest</option><option>Back</option><option>Shoulders</option>
+          <option>Biceps</option><option>Triceps</option><option>Quads</option>
+          <option>Hamstrings</option><option>Glutes</option><option>Calves</option>
+          <option>Core</option><option>Full Body</option>
+        </select>
       </div>
-    </div>
-    <div style="display:flex;gap:10px">
-      <button class="btn btn-secondary" onclick="closeModal('addRoutineExModal')">Cancel</button>
-      <button class="btn btn-primary" onclick="confirmAddRoutineExercise()">Add</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+        <div class="input-group" style="margin:0">
+          <label>Sets</label>
+          <input type="number" id="routineExSets" min="1" max="20" value="3" inputmode="numeric">
+        </div>
+        <div class="input-group" style="margin:0">
+          <label>Target Reps</label>
+          <input type="number" id="routineExReps" min="1" max="100" value="10" inputmode="numeric">
+        </div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-secondary" onclick="closeModal('addRoutineExModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="confirmAddRoutineExercise()">Add</button>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- MODAL: Save as Routine (from workout) -->
+<!-- MODAL: Routine Ex Sets/Reps (when picking from library for routine) -->
+<div class="modal-overlay" id="routineExSetsModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="routineExSetsTitle">Set Target</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+      <div class="input-group" style="margin:0">
+        <label>Sets</label>
+        <input type="number" id="routinePickSets" min="1" max="20" value="3" inputmode="numeric">
+      </div>
+      <div class="input-group" style="margin:0">
+        <label>Target Reps</label>
+        <input type="number" id="routinePickReps" min="1" max="100" value="10" inputmode="numeric">
+      </div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-secondary" onclick="closeModal('routineExSetsModal')">Cancel</button>
+      <button class="btn btn-primary" id="routinePickConfirmBtn">Add to Routine</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Save as Routine -->
 <div class="modal-overlay" id="saveAsRoutineModal">
   <div class="modal">
     <div class="modal-handle"></div>
     <div class="modal-title">Save as Routine</div>
-    <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Save this workout as a reusable routine to quickly start future sessions with the same exercises.</p>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Save this workout as a reusable routine to quickly start future sessions.</p>
     <div class="input-group">
       <label>Routine Name</label>
       <input type="text" id="saveRoutineNameInput" placeholder="e.g. Push Day">
@@ -515,13 +677,37 @@
 </div>
 
 <script>
+// ═══ DEFAULT EXERCISE LIBRARY ═══
+const DEFAULT_EXERCISES = [
+  {name:'Bench Press',muscle:'Chest'},{name:'Incline Bench Press',muscle:'Chest'},{name:'Cable Fly',muscle:'Chest'},
+  {name:'Squat',muscle:'Quads'},{name:'Leg Press',muscle:'Quads'},{name:'Leg Extension',muscle:'Quads'},
+  {name:'Deadlift',muscle:'Hamstrings'},{name:'Romanian Deadlift',muscle:'Hamstrings'},{name:'Leg Curl',muscle:'Hamstrings'},
+  {name:'Pull-Up',muscle:'Back'},{name:'Barbell Row',muscle:'Back'},{name:'Lat Pulldown',muscle:'Back'},
+  {name:'Overhead Press',muscle:'Shoulders'},{name:'Lateral Raise',muscle:'Shoulders'},{name:'Front Raise',muscle:'Shoulders'},{name:'Face Pull',muscle:'Shoulders'},
+  {name:'Dumbbell Curl',muscle:'Biceps'},{name:'Barbell Curl',muscle:'Biceps'},
+  {name:'Tricep Dip',muscle:'Triceps'},{name:'Tricep Pushdown',muscle:'Triceps'},
+  {name:'Hip Thrust',muscle:'Glutes'},{name:'Glute Bridge',muscle:'Glutes'},
+  {name:'Calf Raise',muscle:'Calves'},
+  {name:'Plank',muscle:'Core'},{name:'Cable Crunch',muscle:'Core'},{name:'Shrug',muscle:'Back'}
+];
+
 // ═══ STATE ═══
 let workouts  = JSON.parse(localStorage.getItem('forge_workouts')  || '[]');
 let routines  = JSON.parse(localStorage.getItem('forge_routines')  || '[]');
+let customExercises = JSON.parse(localStorage.getItem('forge_exercises') || '[]');
 let activeWorkout = null;
-let progressMetric = 'maxWeight'; // must match dataPoint keys: maxWeight | totalVolume | maxReps
+let progressMetric = 'maxWeight';
 let editingRoutineId = null;
 let pendingRoutineExercises = [];
+let pendingRoutinePickEx = null; // temp while asking for sets/reps
+
+function allExercises() {
+  // Merge defaults + custom, dedupe by name
+  const map = {};
+  DEFAULT_EXERCISES.forEach(e => map[e.name.toLowerCase()] = {...e, custom: false});
+  customExercises.forEach(e => map[e.name.toLowerCase()] = {...e, custom: true});
+  return Object.values(map).sort((a,b) => a.name.localeCompare(b.name));
+}
 
 // ═══ INIT ═══
 function init() {
@@ -587,8 +773,8 @@ function workoutItemHTML(w) {
   return `<div class="workout-item" onclick="showWorkoutDetail('${w.id}')">
     <div class="workout-item-title">${w.name}</div>
     <div class="workout-meta">
-      <span>${date}</span>
-      <span><strong>${w.exercises.length}</strong> exercises</span>
+      <span>${date}</span>&nbsp;·&nbsp;
+      <span><strong>${w.exercises.length}</strong> exercises</span>&nbsp;·&nbsp;
       <span><strong>${totalSets}</strong> sets</span>
     </div>
     <div class="muscle-tags">${muscles.slice(0,4).map(m=>`<span class="tag">${m}</span>`).join('')}</div>
@@ -598,19 +784,54 @@ function workoutItemHTML(w) {
 // ═══ START WORKOUT ═══
 function startNewWorkout() {
   document.getElementById('workoutNameInput').value = '';
+  // Set date picker to today
+  document.getElementById('workoutStartDate').value = dateToInputVal(new Date());
   openModal('nameWorkoutModal');
   setTimeout(() => document.getElementById('workoutNameInput').focus(), 350);
 }
 
+function dateToInputVal(d) {
+  // Returns YYYY-MM-DD in local time
+  const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,'0'), day = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+
 function confirmWorkoutName() {
   const name = document.getElementById('workoutNameInput').value.trim() || 'Workout';
+  const dateVal = document.getElementById('workoutStartDate').value;
+  // Parse date as local noon to avoid timezone shifts
+  const date = dateVal ? new Date(dateVal + 'T12:00:00') : new Date();
   closeModal('nameWorkoutModal');
-  activeWorkout = { id: Date.now().toString(), name, date: new Date().toISOString(), exercises: [], routineId: null };
-  document.getElementById('workoutTitleDisplay').textContent = name.toUpperCase();
-  document.getElementById('workoutDateLabel').textContent =
-    new Date().toLocaleDateString('en-US', {weekday:'long', month:'short', day:'numeric'});
+  activeWorkout = { id: Date.now().toString(), name, date: date.toISOString(), exercises: [], routineId: null };
+  refreshLogHeader();
   renderExerciseBlocks();
   showScreen('log', document.getElementById('nav-log'));
+}
+
+function refreshLogHeader() {
+  if (!activeWorkout) return;
+  document.getElementById('workoutTitleDisplay').textContent = activeWorkout.name.toUpperCase();
+  document.getElementById('workoutDateEdit').value = dateToInputVal(new Date(activeWorkout.date));
+}
+
+function updateWorkoutDate(val) {
+  if (!activeWorkout || !val) return;
+  activeWorkout.date = new Date(val + 'T12:00:00').toISOString();
+}
+
+function editWorkoutName() {
+  if (!activeWorkout) return;
+  document.getElementById('editWorkoutNameInput').value = activeWorkout.name;
+  openModal('editNameModal');
+  setTimeout(() => document.getElementById('editWorkoutNameInput').focus(), 350);
+}
+
+function confirmEditWorkoutName() {
+  const name = document.getElementById('editWorkoutNameInput').value.trim();
+  if (!name) return;
+  activeWorkout.name = name;
+  refreshLogHeader();
+  closeModal('editNameModal');
 }
 
 function startFromRoutine(id) {
@@ -626,9 +847,7 @@ function startFromRoutine(id) {
       }))
     }))
   };
-  document.getElementById('workoutTitleDisplay').textContent = r.name.toUpperCase();
-  document.getElementById('workoutDateLabel').textContent =
-    new Date().toLocaleDateString('en-US', {weekday:'long', month:'short', day:'numeric'});
+  refreshLogHeader();
   renderExerciseBlocks();
   showScreen('log', document.getElementById('nav-log'));
 }
@@ -649,9 +868,11 @@ function renderExerciseBlocks() {
   }
   container.innerHTML = activeWorkout.exercises.map((ex, ei) => `
     <div class="exercise-block">
-      <div class="exercise-block-title">
-        ${ex.name}
-        <button onclick="removeExercise(${ei})" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:24px;line-height:1;padding:0 4px">×</button>
+      <div class="exercise-block-header">
+        <input class="exercise-name-input" type="text" value="${ex.name}"
+          oninput="updateExName(${ei}, this.value)"
+          onblur="saveExNameToLibrary(${ei})">
+        <button onclick="removeExercise(${ei})" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:24px;line-height:1;padding:0 4px;flex-shrink:0">×</button>
       </div>
       <span class="tag" style="margin-bottom:10px;display:inline-block">${ex.muscle}</span>
       <div class="set-header"><span>Set</span><span>Reps</span><span>Weight</span><span>Unit</span><span></span></div>
@@ -674,6 +895,15 @@ function renderExerciseBlocks() {
     </div>`).join('');
 }
 
+function updateExName(ei, val) {
+  activeWorkout.exercises[ei].name = val;
+}
+
+function saveExNameToLibrary(ei) {
+  // If the renamed exercise is in the library, offer nothing — it's just renamed in the workout.
+  // Renamed exercises won't auto-save to library to avoid duplicate confusion.
+}
+
 function addSet(ei) {
   const last = activeWorkout.exercises[ei].sets.slice(-1)[0];
   activeWorkout.exercises[ei].sets.push({ reps: last?.reps||'', weight: last?.weight||'', unit: last?.unit||'lbs' });
@@ -683,21 +913,127 @@ function removeSet(ei, si) { activeWorkout.exercises[ei].sets.splice(si, 1); ren
 function removeExercise(ei) { activeWorkout.exercises.splice(ei, 1); renderExerciseBlocks(); }
 function updateSet(ei, si, field, value) { activeWorkout.exercises[ei].sets[si][field] = value; }
 
-// ═══ ADD EXERCISE (workout) ═══
+// ═══ ADD EXERCISE MODAL (WORKOUT) ═══
 function openAddExercise() {
+  switchExTab('pick');
   document.getElementById('newExName').value = '';
   document.getElementById('newExMuscle').selectedIndex = 0;
+  document.getElementById('exSearchInput').value = '';
+  renderExLibraryList();
   openModal('addExerciseModal');
-  setTimeout(() => document.getElementById('newExName').focus(), 350);
+}
+
+function switchExTab(tab) {
+  document.getElementById('tabPick').style.display = tab === 'pick' ? 'block' : 'none';
+  document.getElementById('tabNew').style.display  = tab === 'new'  ? 'block' : 'none';
+  document.getElementById('tabPickBtn').classList.toggle('active', tab === 'pick');
+  document.getElementById('tabNewBtn').classList.toggle('active',  tab === 'new');
+  if (tab === 'new') setTimeout(() => document.getElementById('newExName').focus(), 100);
+}
+
+function renderExLibraryList(filter = '') {
+  const list = document.getElementById('exLibraryList');
+  const exercises = allExercises().filter(e =>
+    !filter || e.name.toLowerCase().includes(filter.toLowerCase()) || e.muscle.toLowerCase().includes(filter.toLowerCase())
+  );
+  if (!exercises.length) {
+    list.innerHTML = `<div style="text-align:center;padding:20px;color:var(--muted);font-size:14px">No exercises found</div>`;
+    return;
+  }
+  list.innerHTML = exercises.map(e => `
+    <div class="ex-lib-row" onclick="pickExerciseForWorkout('${e.name.replace(/'/g,"\\'")}','${e.muscle}')">
+      <div style="flex:1">
+        <div class="ex-lib-name">${e.name}</div>
+        <div class="ex-lib-muscle">${e.muscle}</div>
+      </div>
+      ${e.custom ? '<span class="ex-lib-custom">custom</span>' : ''}
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--muted)" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </div>`).join('');
+}
+
+function filterExLibrary() {
+  renderExLibraryList(document.getElementById('exSearchInput').value);
+}
+
+function pickExerciseForWorkout(name, muscle) {
+  activeWorkout.exercises.push({ name, muscle, sets: [{ reps: '', weight: '', unit: 'lbs' }] });
+  closeModal('addExerciseModal');
+  renderExerciseBlocks();
 }
 
 function confirmAddExercise() {
   const name = document.getElementById('newExName').value.trim();
   if (!name) { showToast('Enter an exercise name'); return; }
   const muscle = document.getElementById('newExMuscle').value;
+  if (document.getElementById('saveToLibrary').checked) {
+    addExerciseToLibrary(name, muscle);
+  }
   activeWorkout.exercises.push({ name, muscle, sets: [{ reps: '', weight: '', unit: 'lbs' }] });
   closeModal('addExerciseModal');
   renderExerciseBlocks();
+}
+
+// ═══ EXERCISE LIBRARY ═══
+function addExerciseToLibrary(name, muscle) {
+  const exists = allExercises().find(e => e.name.toLowerCase() === name.toLowerCase());
+  if (!exists) {
+    customExercises.push({ name, muscle });
+    saveData();
+  }
+}
+
+function openLibraryManager() {
+  document.getElementById('libSearchInput').value = '';
+  renderLibraryModalList();
+  openModal('libraryModal');
+}
+
+function renderLibraryModalList(filter = '') {
+  const list = document.getElementById('libraryModalList');
+  const exercises = allExercises().filter(e =>
+    !filter || e.name.toLowerCase().includes(filter.toLowerCase())
+  );
+  if (!exercises.length) {
+    list.innerHTML = `<div style="text-align:center;padding:20px;color:var(--muted);font-size:14px">No exercises found</div>`;
+    return;
+  }
+  list.innerHTML = exercises.map(e => `
+    <div class="ex-lib-row">
+      <div style="flex:1">
+        <div class="ex-lib-name">${e.name}</div>
+        <div class="ex-lib-muscle">${e.muscle}</div>
+      </div>
+      ${e.custom ? `<span class="ex-lib-custom">custom</span>` : ''}
+      ${e.custom ? `<button onclick="removeFromLibrary('${e.name.replace(/'/g,"\\'")}');event.stopPropagation()" style="background:none;border:none;cursor:pointer;color:var(--danger);padding:4px 6px;font-size:18px;line-height:1">×</button>` : `<span style="font-size:11px;color:var(--border)">built-in</span>`}
+    </div>`).join('');
+}
+
+function filterLibraryModal() {
+  renderLibraryModalList(document.getElementById('libSearchInput').value);
+}
+
+function openAddToLibrary() {
+  document.getElementById('libNewName').value = '';
+  document.getElementById('libNewMuscle').selectedIndex = 0;
+  openModal('addToLibraryModal');
+  setTimeout(() => document.getElementById('libNewName').focus(), 350);
+}
+
+function confirmAddToLibrary() {
+  const name = document.getElementById('libNewName').value.trim();
+  if (!name) { showToast('Enter a name'); return; }
+  addExerciseToLibrary(name, document.getElementById('libNewMuscle').value);
+  closeModal('addToLibraryModal');
+  renderLibraryModalList(document.getElementById('libSearchInput').value);
+  showToast('Added to library!');
+}
+
+function removeFromLibrary(name) {
+  if (!confirm(`Remove "${name}" from your custom library?`)) return;
+  customExercises = customExercises.filter(e => e.name.toLowerCase() !== name.toLowerCase());
+  saveData();
+  renderLibraryModalList(document.getElementById('libSearchInput').value);
+  showToast('Removed from library');
 }
 
 // ═══ COMPLETE WORKOUT ═══
@@ -711,7 +1047,7 @@ function completeWorkout() {
   setTimeout(() => showScreen('home', document.getElementById('nav-home')), 300);
 }
 
-// ═══ SAVE AS ROUTINE (from active workout) ═══
+// ═══ SAVE AS ROUTINE ═══
 function promptSaveAsRoutine() {
   if (!activeWorkout || !activeWorkout.exercises.length) { showToast('Add exercises first'); return; }
   document.getElementById('saveRoutineNameInput').value = activeWorkout.name;
@@ -796,7 +1132,7 @@ function renderRoutines() {
     return `<div class="routine-card">
       <div class="routine-card-title">${r.name}</div>
       <div class="workout-meta" style="margin-bottom:10px">
-        <span><strong>${r.exercises.length}</strong> exercises</span>
+        <span><strong>${r.exercises.length}</strong> exercises</span>&nbsp;·&nbsp;
         <span><strong>${totalSets}</strong> total sets</span>
       </div>
       ${r.exercises.slice(0,5).map(e => `
@@ -804,7 +1140,7 @@ function renderRoutines() {
           <span class="routine-ex-name">${e.name}</span>
           <span class="routine-ex-detail">${e.sets||3} × ${e.reps||'—'} reps</span>
         </div>`).join('')}
-      ${r.exercises.length > 5 ? `<div style="font-size:12px;color:var(--muted);padding-top:6px">+${r.exercises.length-5} more exercises</div>` : ''}
+      ${r.exercises.length > 5 ? `<div style="font-size:12px;color:var(--muted);padding-top:6px">+${r.exercises.length-5} more</div>` : ''}
       <div class="muscle-tags" style="margin-top:10px;margin-bottom:12px">
         ${muscles.slice(0,4).map(m=>`<span class="tag">${m}</span>`).join('')}
       </div>
@@ -867,13 +1203,66 @@ function renderRoutineExerciseList() {
     </div>`).join('');
 }
 
+// ═══ ADD EXERCISE TO ROUTINE ═══
 function openAddRoutineEx() {
+  switchRExTab('pick');
   document.getElementById('routineExName').value = '';
-  document.getElementById('routineExMuscle').selectedIndex = 0;
-  document.getElementById('routineExSets').value = '3';
-  document.getElementById('routineExReps').value = '10';
+  document.getElementById('rExSearchInput').value = '';
+  renderRExLibraryList();
   openModal('addRoutineExModal');
-  setTimeout(() => document.getElementById('routineExName').focus(), 350);
+}
+
+function switchRExTab(tab) {
+  document.getElementById('rTabPick').style.display = tab === 'pick' ? 'block' : 'none';
+  document.getElementById('rTabNew').style.display  = tab === 'new'  ? 'block' : 'none';
+  document.getElementById('rTabPickBtn').classList.toggle('active', tab === 'pick');
+  document.getElementById('rTabNewBtn').classList.toggle('active',  tab === 'new');
+  if (tab === 'new') setTimeout(() => document.getElementById('routineExName').focus(), 100);
+}
+
+function renderRExLibraryList(filter = '') {
+  const list = document.getElementById('rExLibraryList');
+  const exercises = allExercises().filter(e =>
+    !filter || e.name.toLowerCase().includes(filter.toLowerCase()) || e.muscle.toLowerCase().includes(filter.toLowerCase())
+  );
+  if (!exercises.length) {
+    list.innerHTML = `<div style="text-align:center;padding:20px;color:var(--muted);font-size:14px">No exercises found</div>`;
+    return;
+  }
+  list.innerHTML = exercises.map(e => `
+    <div class="ex-lib-row" onclick="pickExerciseForRoutine('${e.name.replace(/'/g,"\\'")}','${e.muscle}')">
+      <div style="flex:1">
+        <div class="ex-lib-name">${e.name}</div>
+        <div class="ex-lib-muscle">${e.muscle}</div>
+      </div>
+      ${e.custom ? '<span class="ex-lib-custom">custom</span>' : ''}
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--muted)" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </div>`).join('');
+}
+
+function filterRExLibrary() {
+  renderRExLibraryList(document.getElementById('rExSearchInput').value);
+}
+
+function pickExerciseForRoutine(name, muscle) {
+  // Close addRoutineExModal, open sets/reps prompt
+  pendingRoutinePickEx = { name, muscle };
+  document.getElementById('routineExSetsTitle').textContent = name;
+  document.getElementById('routinePickSets').value = '3';
+  document.getElementById('routinePickReps').value = '10';
+  closeModal('addRoutineExModal');
+  openModal('routineExSetsModal');
+  document.getElementById('routinePickConfirmBtn').onclick = () => {
+    pendingRoutineExercises.push({
+      name: pendingRoutinePickEx.name,
+      muscle: pendingRoutinePickEx.muscle,
+      sets: parseInt(document.getElementById('routinePickSets').value) || 3,
+      reps: parseInt(document.getElementById('routinePickReps').value) || 10
+    });
+    closeModal('routineExSetsModal');
+    renderRoutineExerciseList();
+    openModal('routineModal');
+  };
 }
 
 function confirmAddRoutineExercise() {
@@ -959,13 +1348,11 @@ function renderProgressChart() {
     return;
   }
 
-  // Stats cards
   const latest = pts[pts.length-1], first = pts[0];
   const latestVal = latest[progressMetric];
   const delta = pts.length > 1 ? latestVal - first[progressMetric] : 0;
   const unitLabel = progressMetric==='totalVolume' ? ` ${latest.unit} vol`
-                  : progressMetric==='maxWeight'   ? ` ${latest.unit}`
-                  : ' reps';
+                  : progressMetric==='maxWeight'   ? ` ${latest.unit}` : ' reps';
   document.getElementById('progressStats').innerHTML = `
     <div class="stat-card">
       <div class="stat-value">${latestVal.toFixed(progressMetric==='maxReps'?0:1)}</div>
@@ -978,55 +1365,49 @@ function renderProgressChart() {
       <div class="stat-label">All-time change</div>
     </div>`;
 
-  // Canvas chart
   const canvas = document.getElementById('progressCanvas');
   const ctx = canvas.getContext('2d');
   const dpr = window.devicePixelRatio || 1;
   const W = canvas.parentElement.clientWidth - 32, H = 180;
-  canvas.width  = W * dpr; canvas.height = H * dpr;
+  canvas.width = W*dpr; canvas.height = H*dpr;
   canvas.style.width = W+'px'; canvas.style.height = H+'px';
   ctx.scale(dpr, dpr); ctx.clearRect(0,0,W,H);
 
   const vals = pts.map(d => d[progressMetric]);
   if (vals.length < 2) {
     ctx.fillStyle='rgba(107,107,128,0.5)'; ctx.font='13px DM Sans'; ctx.textAlign='center';
-    ctx.fillText('Log more workouts to see your chart', W/2, H/2);
-    return;
+    ctx.fillText('Log more workouts to see your chart', W/2, H/2); return;
   }
 
   const minV = Math.min(...vals)*0.92, maxV = Math.max(...vals)*1.08;
   const pad = {t:20,r:10,b:40,l:48};
   const cW = W-pad.l-pad.r, cH = H-pad.t-pad.b;
-  const toX = i => pad.l + (i/(vals.length-1))*cW;
-  const toY = v => pad.t + cH - ((v-minV)/(maxV-minV||1))*cH;
+  const toX = i => pad.l+(i/(vals.length-1))*cW;
+  const toY = v => pad.t+cH-((v-minV)/(maxV-minV||1))*cH;
 
-  // Grid lines
   ctx.strokeStyle='rgba(255,255,255,0.05)'; ctx.lineWidth=1;
   for (let i=0;i<=4;i++) {
-    const y = pad.t+(i/4)*cH;
+    const y=pad.t+(i/4)*cH;
     ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(pad.l+cW,y); ctx.stroke();
     ctx.fillStyle='rgba(107,107,128,0.7)'; ctx.font='10px DM Sans'; ctx.textAlign='right';
     ctx.fillText((maxV-(i/4)*(maxV-minV)).toFixed(0), pad.l-6, y+3);
   }
-  // Gradient fill
-  const grad = ctx.createLinearGradient(0,pad.t,0,pad.t+cH);
+  const grad=ctx.createLinearGradient(0,pad.t,0,pad.t+cH);
   grad.addColorStop(0,'rgba(232,255,71,0.2)'); grad.addColorStop(1,'rgba(232,255,71,0)');
   ctx.beginPath(); ctx.moveTo(toX(0),toY(vals[0]));
   vals.forEach((v,i)=>{ if(i>0) ctx.lineTo(toX(i),toY(v)); });
   ctx.lineTo(toX(vals.length-1),pad.t+cH); ctx.lineTo(toX(0),pad.t+cH);
   ctx.closePath(); ctx.fillStyle=grad; ctx.fill();
-  // Line
   ctx.beginPath(); ctx.moveTo(toX(0),toY(vals[0]));
   vals.forEach((v,i)=>{ if(i>0) ctx.lineTo(toX(i),toY(v)); });
   ctx.strokeStyle='#e8ff47'; ctx.lineWidth=2.5; ctx.lineJoin='round'; ctx.stroke();
-  // Dots + labels
   pts.forEach((d,i)=>{
     ctx.beginPath(); ctx.arc(toX(i),toY(vals[i]),4,0,Math.PI*2);
     ctx.fillStyle='#0a0a0f'; ctx.fill();
     ctx.strokeStyle='#e8ff47'; ctx.lineWidth=2; ctx.stroke();
-    if (i===0 || i===vals.length-1 || vals.length<=5) {
+    if (i===0||i===vals.length-1||vals.length<=5) {
       ctx.fillStyle='rgba(107,107,128,0.8)'; ctx.font='10px DM Sans'; ctx.textAlign='center';
-      ctx.fillText(d.date.toLocaleDateString('en-US',{month:'short',day:'numeric'}), toX(i), H-8);
+      ctx.fillText(d.date.toLocaleDateString('en-US',{month:'short',day:'numeric'}),toX(i),H-8);
     }
   });
 }
@@ -1049,8 +1430,9 @@ function showToast(msg) {
 
 // ═══ PERSIST ═══
 function saveData() {
-  localStorage.setItem('forge_workouts', JSON.stringify(workouts));
-  localStorage.setItem('forge_routines', JSON.stringify(routines));
+  localStorage.setItem('forge_workouts',  JSON.stringify(workouts));
+  localStorage.setItem('forge_routines',  JSON.stringify(routines));
+  localStorage.setItem('forge_exercises', JSON.stringify(customExercises));
 }
 
 init();
